@@ -1,0 +1,105 @@
+[
+    {
+        "patient": "Adeyemi",
+        "doctor": "Adesire",
+        "messages": [
+            {
+                "sender": "Adeyemi",
+                "text": "Good morning sir",
+                "time": "21/11/2026 10:15"
+            },
+            {
+                "sender": "Adesire",
+                "text": "Good morning, what is wrong with you",
+                "time": "21/11/2026 10:17"
+            },
+            {
+                "sender": "Adesire",
+                "text": "Hello?",
+                "time": "21/11/2026 10:59"
+            },
+            {
+                "sender": "Adeyemi",
+                "text": "I Have headache and stomach cramps",
+                "time": "21/11/2026 11:00"
+            },
+            {
+                "sender": "Adesire",
+                "text": "Anything else?",
+                "time": "21/11/2026 11:02"
+            },
+            {
+                "sender": "Adeyemi",
+                "text": "sup",
+                "time": "28/11/2026 10:26"
+            },
+            {
+                "sender": "Adesire",
+                "text": "huh?",
+                "time": "28/11/2026 10:29"
+            }
+        ]
+    },
+    {
+        "patient": "Walker",
+        "doctor": "Ajeyemi",
+        "messages": [
+            {
+                "sender": "Walker",
+                "text": "h",
+                "time": "12/12/2026 10:38"
+            },
+            {
+                "sender": "Ajeyemi",
+                "text": "h",
+                "time": "12/12/2026 10:38"
+            },
+            {
+                "sender": "Walker",
+                "text": "hi",
+                "time": "12/12/2026 10:38"
+            },
+            {
+                "sender": "Ajeyemi",
+                "text": "h",
+                "time": "12/12/2026 10:39"
+            }
+        ]
+    },
+    {
+        "patient": "Amaan",
+        "doctor": "Doctor",
+        "messages": [
+            {
+                "sender": "Amaan",
+                "text": "hi",
+                "time": "12/12/2026 10:51"
+            },
+            {
+                "sender": "Doctor",
+                "text": "Hi",
+                "time": "12/12/2026 10:51"
+            },
+            {
+                "sender": "Amaan",
+                "text": "I have a headache",
+                "time": "12/12/2026 10:52"
+            },
+            {
+                "sender": "Doctor",
+                "text": "Anything else",
+                "time": "12/12/2026 10:52"
+            },
+            {
+                "sender": "Amaan",
+                "text": "Just headache",
+                "time": "12/12/2026 10:52"
+            },
+            {
+                "sender": "Doctor",
+                "text": "Take 2 pills of paracetamol now and come bac tomorrow",
+                "time": "12/12/2026 10:53"
+            }
+        ]
+    }
+]
