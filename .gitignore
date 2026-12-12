@@ -1,1 +1,3 @@
-*.json
+announcements.json
+conversations.json
+users.json
