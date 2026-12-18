@@ -1,0 +1,47 @@
+{
+    "Mahfooz": {
+        "password": "admin123",
+        "role": "admin"
+    },
+    "Adeyemi": {
+        "password": "Adeyemi1",
+        "role": "patient",
+        "phone": "+2348012345678",
+        "country": "Nigeria",
+        "banned": false
+    },
+    "Adesire": {
+        "password": "Adeyemi1",
+        "role": "doctor",
+        "phone": "+2348012345678",
+        "country": "Nigeria",
+        "specialization": "Cardiologist",
+        "qualifications": "MRCP, MRCS, MRCGP",
+        "status": "approved"
+    },
+    "Walker": {
+        "password": "Walker12",
+        "role": "patient",
+        "phone": "+2348087654321",
+        "country": "Nigeria"
+    },
+    "Ajeyemi": {
+        "password": "Ajeyemi1",
+        "role": "doctor",
+        "phone": "+2348098765432",
+        "country": "Nigeria",
+        "specialization": "Medical",
+        "qualifications": "Phd",
+        "status": "rejected",
+        "banned": false
+    },
+    "Ajeymi": {
+        "password": "Ajeymi12",
+        "role": "doctor",
+        "phone": "+2348012345678",
+        "country": "Nigeria",
+        "specialization": "Medical",
+        "qualifications": "",
+        "status": "approved"
+    }
+}
