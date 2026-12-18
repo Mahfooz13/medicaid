@@ -1,1 +1,24 @@
+<<<<<<< HEAD
+[
+    {
+        "patient": "Adeyemi",
+        "doctor": "Adesire",
+        "date": "18/12/2026 09:56",
+        "note": "Paracetamol"
+    },
+    {
+        "patient": "Adeyemi",
+        "doctor": "Adesire",
+        "date": "18/12/2026 09:56",
+        "note": "Paracetamol"
+    },
+    {
+        "patient": "Adeyemi",
+        "doctor": "Adesire",
+        "date": "18/12/2026 09:56",
+        "note": "Paracetamol"
+    }
+]
+=======
 []
+>>>>>>> 795642b84a26472964b1a0fd67bc024b58746828

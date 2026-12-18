@@ -27,6 +27,24 @@ try:
 except FileNotFoundError:
     conversations = []
 
+
+try:
+    with open("announcements.json", "r") as file:
+        announcements = json.load(file)
+except FileNotFoundError:
+    announcements = []
+
+def save_announcements():
+    with open("announcements.json", "w") as file:
+        json.dump(announcements, file, indent=4)
+
+def load_announcements():
+    try:
+        with open("announcements.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
 try:
     with open("country_codes.json", "r") as file:
         country_codes = json.load(file)
@@ -40,6 +58,13 @@ def save_users():
 def save_conversations():
     with open("conversations.json", "w") as file:
         json.dump(conversations, file, indent=4)
+
+def load_conversations():
+    try:
+        with open("conversations.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
 
 if ADMIN_USERNAME not in users:
     users[ADMIN_USERNAME] = {
@@ -110,23 +135,55 @@ def get_country(phone):
 
     return None
 
+
 def login():
     st.subheader("Login")
 
     username = st.text_input("Username", key="login_username")
-    password = st.text_input("Password", type="password", key="login_password")
+    password = st.text_input(
+        "Password",
+        type="password",
+        key="login_password"
+    )
 
     if st.button("Login"):
-        if username in users:
-            if users[username]["password"] == password:
-                st.session_state["username"] = username
-                st.rerun()
 
-        st.error("Incorrect username or password.")
+        if username not in users:
+            st.error("Incorrect username or password.")
+            return
 
+        if users[username]["password"] != password:
+            st.error("Incorrect username or password.")
+            return
+
+        if users[username].get("banned", False):
+            st.error("Your account has been banned.")
+            return
+
+        st.session_state["username"] = username
+        st.rerun()
+
+
+
+def show_announcements():
+    @st.fragment(run_every="2s")
+    def display():
+        latest_announcements = load_announcements()
+
+        if latest_announcements:
+            st.subheader("📢 Announcements")
+
+            for announcement in reversed(latest_announcements):
+                st.info(
+                    f"**Admin:** {announcement['message']}\n\n"
+                    f"*{announcement['time']}*"
+                )
+
+    display()
 
 def admin_menu():
     st.header("Admin Dashboard")
+    show_announcements()
 
     st.subheader("Doctor Applications")
 
@@ -158,18 +215,143 @@ def admin_menu():
             st.warning("Doctor application rejected.")
             st.rerun()
 
-        st.divider()
+    st.divider()
+    st.subheader("📢 Send Announcement")
 
+    with st.form("announcement_form"):
+        announcement_text = st.text_area(
+            "Message everyone",
+            placeholder="Write an announcement..."
+        )
+
+        send_announcement = st.form_submit_button("Send Announcement")
+
+        if send_announcement:
+            if announcement_text.strip() == "":
+                st.warning("Please enter a message.")
+            else:
+                announcements.append({
+                    "message": announcement_text.strip(),
+                    "time": datetime.now().strftime("%d/%m/%Y %H:%M")
+                })
+
+                save_announcements()
+
+                st.success("Announcement sent to everyone!")
+                st.rerun()
+
+
+    st.divider()
     st.subheader("Registered Users")
 
     for username, user in users.items():
-        st.write(username, "-", user["role"].title())
+
+        if user["role"] == "admin":
+            continue
+
+        st.write(f"**{username}** - {user['role'].title()}")
 
         if user["role"] == "doctor":
             st.write("Status:", user.get("status", "pending"))
 
+        if user.get("banned", False):
+            st.error("This user is banned.")
+
+            if st.button("Unban User", key=f"unban_{username}"):
+                users[username]["banned"] = False
+                save_users()
+                st.success(f"{username} has been unbanned.")
+                st.rerun()
+
+        else:
+            if st.button("Ban User", key=f"ban_{username}"):
+                users[username]["banned"] = True
+                save_users()
+                st.warning(f"{username} has been banned.")
+                st.rerun()
+
+    
+    
+    st.divider()
+    st.subheader("💬 All Patient Conversations")
+
+    latest_conversations = load_conversations()
+
+    if len(latest_conversations) == 0:
+        st.info("There are no conversations yet.")
+
+    else:
+        all_conversations_file = json.dumps(
+            latest_conversations,
+            indent=4,
+            ensure_ascii=False
+        )
+
+        st.download_button(
+            label="Download All Conversations",
+            data=all_conversations_file,
+            file_name="all_conversations.json",
+            mime="application/json"
+        )
+
+        st.divider()
+
+        conversation_labels = []
+
+        for conversation in latest_conversations:
+            label = (
+                f"{conversation['patient']} "
+                f"↔ Dr. {conversation['doctor']}"
+            )
+            conversation_labels.append(label)
+
+        selected_index = st.selectbox(
+            "Select a conversation",
+            range(len(latest_conversations)),
+            format_func=lambda i: conversation_labels[i]
+        )
+
+        selected_conversation = latest_conversations[selected_index]
+
+        st.write("Patient:", selected_conversation["patient"])
+        st.write("Doctor:", selected_conversation["doctor"])
+
+        st.subheader("Conversation History")
+
+        messages = selected_conversation.get("messages", [])
+
+        if len(messages) == 0:
+            st.info("This conversation has no messages yet.")
+
+        else:
+            with st.container(height=400):
+                for message in messages:
+                    st.write(
+                        f"**{message['sender']}:** {message['text']}"
+                    )
+                    st.caption(message.get("time", ""))
+                    st.divider()
+
+        selected_file = json.dumps(
+            selected_conversation,
+            indent=4,
+            ensure_ascii=False
+        )
+
+        st.download_button(
+            label="Download This Conversation",
+            data=selected_file,
+            file_name=(
+                f"conversation_{selected_conversation['patient']}_"
+                f"{selected_conversation['doctor']}.json"
+            ),
+            mime="application/json",
+            key="download_selected_conversation"
+        )
+
 def doctor_menu(username):
     st.header("Doctor Dashboard")
+    show_announcements()
     st.write("Welcome Dr.", username)
 
     if users[username].get("status") != "approved":
@@ -202,10 +384,42 @@ def doctor_menu(username):
         if conversation["patient"] == selected_patient:
             chat_area(conversation, username)
             break
+ 
+    st.divider()
+    st.subheader("📝 Create a Doctor's Note")
+
+    with st.form(key=f"doctor_note_form_{username}_{selected_patient}"):
+
+        note_text = st.text_area(
+            "Write the doctor's note",
+            placeholder="Enter the details of the note..."
+        )
+
+        submit_note = st.form_submit_button("Save Doctor's Note")
+
+        if submit_note:
+            if note_text.strip() == "":
+                st.warning("Please write the note first.")
+
+            else:
+                notes = load_doctor_notes()
+
+                notes.append({
+                    "patient": selected_patient,
+                    "doctor": username,
+                    "date": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                    "note": note_text.strip()
+                })
+
+                save_doctor_notes(notes)
+
+                st.success("Doctor's note saved successfully!")
+                st.rerun()
 
 
 def patient_menu(username):
     st.header("Patient Dashboard")
+    show_announcements()
     st.write("Welcome", username)
 
     st.subheader("Available Doctors")
@@ -219,7 +433,15 @@ def patient_menu(username):
     if len(approved_doctors) == 0:
         st.info("No verified doctors are available yet.")
     else:
-        selected_doctor = st.selectbox("Choose a doctor", approved_doctors)
+        selected_doctor = st.selectbox(
+            "Choose a doctor",
+            approved_doctors
+        )
+
+        st.write(
+            "Specialization:",
+            users[selected_doctor].get("specialization", "Not provided")
+        )
 
         if st.button("Start Conversation"):
             conversation_found = False
@@ -243,8 +465,9 @@ def patient_menu(username):
             st.session_state["selected_doctor"] = selected_doctor
             st.rerun()
 
+    
     st.divider()
-    st.subheader("My Conversations")
+    st.subheader("💬 My Conversations")
 
     patient_conversations = []
 
@@ -254,31 +477,76 @@ def patient_menu(username):
 
     if len(patient_conversations) == 0:
         st.info("You have no conversations yet.")
-        return
+    else:
+        doctor_names = []
 
-    doctor_names = []
+        for conversation in patient_conversations:
+            doctor_names.append(conversation["doctor"])
 
-    for conversation in patient_conversations:
-        doctor_names.append(conversation["doctor"])
+        selected_patient_doctor = st.selectbox(
+            "Open conversation with",
+            doctor_names,
+            key="patient_conversation"
+        )
 
-    selected_patient_doctor = st.selectbox(
-        "Open conversation with",
-        doctor_names,
-        key="patient_conversation"
-    )
+        for conversation in patient_conversations:
+            if conversation["doctor"] == selected_patient_doctor:
+                chat_area(conversation, username)
+                break
 
-    for conversation in patient_conversations:
-        if conversation["doctor"] == selected_patient_doctor:
-            chat_area(conversation, username)
-            break
+    st.divider()
+    st.subheader("📄 My Doctor's Notes")
+
+    patient_notes = load_doctor_notes()
+
+    my_notes = []
+
+    for note in patient_notes:
+        if note["patient"] == username:
+            my_notes.append(note)
+
+    if len(my_notes) == 0:
+        st.info("You do not have any doctor's notes yet.")
+
+    else:
+        for i, note in enumerate(my_notes):
+
+            st.write(f"**Doctor:** Dr. {note['doctor']}")
+            st.write(f"**Date:** {note['date']}")
+            st.write(note["note"])
+
+            note_document = (
+                "MEDICAID - DOCTOR'S NOTE\n\n"
+                f"Patient: {note['patient']}\n"
+                f"Doctor: Dr. {note['doctor']}\n"
+                f"Date: {note['date']}\n\n"
+                "Doctor's Note:\n"
+                f"{note['note']}\n"
+            )
+
+            st.download_button(
+                label="Download Doctor's Note",
+                data=note_document,
+                file_name=f"doctors_note_{i + 1}.txt",
+                mime="text/plain",
+                key=f"download_note_{i}"
+            )
+
+            st.divider()
 
 
-def load_conversations():
+
+def load_doctor_notes():
     try:
-        with open("conversations.json", "r") as file:
+        with open("doctors_notes.json", "r") as file:
             return json.load(file)
     except FileNotFoundError:
         return []
+
+def save_doctor_notes(notes):
+    with open("doctors_notes.json", "w") as file:
+        json.dump(notes, file, indent=4)
+
 
 
 def chat_area(conversation, username):
@@ -368,6 +636,16 @@ if "username" not in st.session_state:
 
 else:
     username = st.session_state["username"]
+
+    if username not in users:
+        del st.session_state["username"]
+        st.rerun()
+
+    if users[username].get("banned", False):
+        st.error("Your account has been banned.")
+        del st.session_state["username"]
+        st.rerun()
+
     role = users[username]["role"]
 
     st.sidebar.write("Logged in as:", username)
