@@ -7,12 +7,7 @@
         "password": "Adeyemi1",
         "role": "patient",
         "phone": "+2348012345678",
-<<<<<<< HEAD
-        "country": "Nigeria",
-        "banned": false
-=======
         "country": "Nigeria"
->>>>>>> 795642b84a26472964b1a0fd67bc024b58746828
     },
     "Adesire": {
         "password": "Adeyemi1",
@@ -36,9 +31,7 @@
         "country": "Nigeria",
         "specialization": "Medical",
         "qualifications": "Phd",
-<<<<<<< HEAD
-        "status": "rejected",
-        "banned": false
+        "status": "rejected"
     },
     "Ajeymi": {
         "password": "Ajeymi12",
@@ -46,8 +39,7 @@
         "phone": "+2348012345678",
         "country": "Nigeria",
         "specialization": "Medical",
-        "qualifications": "",
-=======
+        "qualifications": "Phd",
         "status": "approved"
     },
     "Amaan": {
@@ -62,8 +54,7 @@
         "phone": "+2348013246578",
         "country": "Nigeria",
         "specialization": "Cardiologist",
-        "qualifications": "phd, mrcp",
->>>>>>> 795642b84a26472964b1a0fd67bc024b58746828
+        "qualifications": "Phd",
         "status": "approved"
     }
 }
