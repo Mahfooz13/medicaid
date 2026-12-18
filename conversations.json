@@ -39,5 +39,70 @@
                 "time": "28/11/2026 10:29"
             }
         ]
+<<<<<<< HEAD
+=======
+    },
+    {
+        "patient": "Walker",
+        "doctor": "Ajeyemi",
+        "messages": [
+            {
+                "sender": "Walker",
+                "text": "h",
+                "time": "12/12/2026 10:38"
+            },
+            {
+                "sender": "Ajeyemi",
+                "text": "h",
+                "time": "12/12/2026 10:38"
+            },
+            {
+                "sender": "Walker",
+                "text": "hi",
+                "time": "12/12/2026 10:38"
+            },
+            {
+                "sender": "Ajeyemi",
+                "text": "h",
+                "time": "12/12/2026 10:39"
+            }
+        ]
+    },
+    {
+        "patient": "Amaan",
+        "doctor": "Doctor",
+        "messages": [
+            {
+                "sender": "Amaan",
+                "text": "hi",
+                "time": "12/12/2026 10:51"
+            },
+            {
+                "sender": "Doctor",
+                "text": "Hi",
+                "time": "12/12/2026 10:51"
+            },
+            {
+                "sender": "Amaan",
+                "text": "I have a headache",
+                "time": "12/12/2026 10:52"
+            },
+            {
+                "sender": "Doctor",
+                "text": "Anything else",
+                "time": "12/12/2026 10:52"
+            },
+            {
+                "sender": "Amaan",
+                "text": "Just headache",
+                "time": "12/12/2026 10:52"
+            },
+            {
+                "sender": "Doctor",
+                "text": "Take 2 pills of paracetamol now and come bac tomorrow",
+                "time": "12/12/2026 10:53"
+            }
+        ]
+>>>>>>> 795642b84a26472964b1a0fd67bc024b58746828
     }
 ]
